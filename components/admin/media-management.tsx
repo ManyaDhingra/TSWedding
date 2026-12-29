@@ -371,16 +371,21 @@ export function PhotoManagement({
         .eq("id", photo.id);
       if (unpublishError) throw new Error(unpublishError.message);
 
-      const { error: storageError } = await supabase.storage
-        .from("wedding-photos")
-        .remove([photo.storage_path]);
-      if (storageError) throw new Error(storageError.message);
-
       const { error: deleteError } = await supabase
         .from("gallery_photos")
         .delete()
         .eq("id", photo.id);
       if (deleteError) throw new Error(deleteError.message);
+
+      const { error: storageError } = await supabase.storage
+        .from("wedding-photos")
+        .remove([photo.storage_path]);
+      if (storageError) {
+        console.error("Could not remove deleted wedding photo object:", storageError.message);
+        throw new Error(
+          "The photo record was deleted, but its stored object could not be removed. Please retry the deletion.",
+        );
+      }
       setPhotos((current) => current.filter((item) => item.id !== photo.id));
     });
   }

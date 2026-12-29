@@ -7,7 +7,7 @@ a private photo and video gallery, and a protected content-management dashboard.
 
 ## Requirements
 
-- Node.js 20.9 or newer
+- Node.js 20.19 or newer (Node.js 22 LTS recommended for Vercel)
 - A Supabase project
 
 ## Local development
