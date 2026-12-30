@@ -209,6 +209,45 @@ export async function getPublishedPhotoById(
   };
 }
 
+export async function getPublishedPhotoByStoragePath(
+  storagePath: string,
+): Promise<{ photo: GalleryPhotoWithUrl | null; error: boolean }> {
+  if (!isSupabaseConfigured()) return { photo: null, error: false };
+
+  const { data, error } = await createSupabasePublicClient()
+    .from("gallery_photos")
+    .select(
+      "id, image_url, storage_path, caption, display_order, is_published, created_at",
+    )
+    .eq("storage_path", storagePath)
+    .eq("is_published", true)
+    .maybeSingle()
+    .overrideTypes<GalleryPhoto | null, { merge: false }>();
+
+  if (error) {
+    console.error("Could not load the requested wedding photograph:", error.message);
+    return { photo: null, error: true };
+  }
+  if (!data) {
+    console.error("Could not find the requested published wedding photograph.");
+    return { photo: null, error: true };
+  }
+
+  const urls = await resolveSignedUrls("wedding-photos", [data.storage_path]);
+  if (!urls) return { photo: null, error: true };
+
+  const entry = urls.get(data.storage_path.trim());
+  if (!entry) {
+    console.error("Could not create a signed URL for the requested wedding photograph.");
+    return { photo: null, error: true };
+  }
+
+  return {
+    photo: { ...data, preview_url: entry.signedUrl, expires_at: entry.expiresAt },
+    error: false,
+  };
+}
+
 export async function getPublishedVideos(): Promise<{
   videos: GalleryVideoWithUrl[];
   error: boolean;

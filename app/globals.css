@@ -134,6 +134,21 @@ html {
   transform: scale(1.05);
 }
 
+@media (max-width: 640px) {
+  .hero-photo {
+    background-color: #070d18;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+  }
+}
+
+@media (min-width: 641px) {
+  .hero-photo {
+    background-position: center 18%;
+  }
+}
+
 .hero-nightfall {
   z-index: 1;
   background:

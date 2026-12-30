@@ -9,7 +9,7 @@ import { Coordinators } from "@/components/coordinators";
 import { Venue } from "@/components/venue";
 import { Wishes } from "@/components/wishes";
 import {
-  getPublishedPhotoById,
+  getPublishedPhotoByStoragePath,
   getPublishedPhotos,
   getPublishedVideos,
 } from "@/lib/gallery";
@@ -30,13 +30,11 @@ export default async function HomePage() {
     getLatestWishes(),
     getPublishedPhotos(),
     getPublishedVideos(),
-    getPublishedPhotoById(
-      "e28b5275-8f68-48b7-a6fb-a313d390481d",
-      "WhatsApp Image 2026-12-06 at 7.39.49 PM.jpeg",
+    getPublishedPhotoByStoragePath(
+      "Pasted Image.png",
     ),
-    getPublishedPhotoById(
-      "e90d0b09-6921-4677-99e1-f98f70da01a0",
-      "DSC_8536.JPG",
+    getPublishedPhotoByStoragePath(
+      "WhatsApp Image 2026-12-29 at 11.56.59 PM.jpeg",
     ),
   ]);
   const heroImage = photos[0]?.preview_url ?? "";
